@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ead-api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: authuser-service
+          uri: lb://ead-authuser-service # lb pois usamos load balance
+          predicates:
+            - Path=/ead-authuser/**
+        - id: course-service
+          uri: lb://ead-course-service
+          predicates:
+            - Path=/ead-course/**
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: 'http://localhost:8761/eureka' # Endereço onde está disponível o registry
+  instance:
+    hostname: localhost
