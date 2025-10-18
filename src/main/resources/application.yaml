@@ -20,6 +20,6 @@ spring:
 eureka:
   client:
     serviceUrl:
-      defaultZone: 'http://localhost:8761/eureka' # Endereço onde está disponível o registry
+      defaultZone: 'http://localhost:8761/eureka' # Endereco onde esta disponivel o registry
   instance:
     hostname: localhost
